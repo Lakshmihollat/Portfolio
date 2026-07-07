@@ -1,269 +1,203 @@
-/* Reset default styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+:root {
+    --bg-dark: #1a1b26;
+    --bg-darker: #16161e;
+    --card-bg: rgba(33, 34, 46, 0.75);
+    --accent: #7f00ff;
+    --accent-light: #00c6ff;
+    --text: #ffffff;
+    --text-muted: #a9b1d6;
 }
 
-/* Background */
-body {
-    background: url("Portfolio_Bg.jpg") no-repeat center center/cover;
-    height: 100vh;
-    color: white;
-}
-
-/* Navbar */
-.navbar {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background-color: #272222; /* Red */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 50px;
-    z-index: 100;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-}
-
-.logo {
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: #ffffff;
-    letter-spacing: 1px;
-}
-
-.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 30px;
-}
-
-.nav-links li a {
-    text-decoration: none;
-    color: white;
-    font-weight: 500;
-    transition: color 0.3s;
-}
-
-.nav-links li a:hover,
-.nav-links li a.active {
-    color: rgb(239, 9, 9);
-}
-/* Hero Section */
-.hero {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start; /* moves content to the left */
-    padding-left: 8%; /* gives spacing from left edge */
-    background-color: rgba(0, 0, 0, 0.6); /* overlay for visibility */
-    color: white;
-}
-
-.hero-content {
-    text-align: left; /* align text to left */
-    max-width: 580px;
-    transform: translateY(60px); /* moves content slightly lower */
-}
-
-.hero-content h1 {
-    font-size: 3.2rem;
-    margin-bottom: 15px;
-}
-
-.hero-content h1 span {
-    color: #ff3333;
-}
-
-.hero-content p {
-    font-size: 1.3rem;
-    margin-bottom: 25px;
-    color: white;
-}
-
-.btn {
-    display: inline-block;
-    padding: 12px 25px;
-    background-color: #ff3333;
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-    border-radius: 30px;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background-color: white;
-    color: #ff3333;
-    transform: scale(1.05);
-}
-/* Projects Section */
-.projects {
-    background-color: black;
-    color: white;
-    padding: 80px 8%;
-    text-align: center;
-}
-
-.projects h2 {
-    font-size: 2.5rem;
-    margin-bottom: 50px;
-    color: #ff3333;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-.projects-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 columns per row */
-    gap: 30px;
-}
-
-
-/* Project Card */
-.project-card {
-    background-color: #1a1a1a;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(255, 51, 51, 0.2);
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.project-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 6px 20px rgba(255, 51, 51, 0.3);
-}
-
-.project-image {
-    width: 100%;
-    height: 220px; /* increased from 180px */
-    object-fit: cover;
-    border-bottom: 2px solid #ff3333;
-}
-
-.project-info {
-    padding: 20px;
-    text-align: left;
-}
-
-.project-info h3 {
-    color: white;
-    margin-bottom: 8px;
-}
-
-.project-info p {
-    color: #ccc;
-    font-size: 0.95rem;
-    margin-bottom: 12px;
-}
-
-/* Tech Stack Buttons */
-.tech-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 15px;
-}
-
-.tech-btn {
-    background-color: #ff3333;
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 15px;
-    font-size: 0.8rem;
-    font-weight: 500;
-}
-
-/* GitHub Link */
-.github-link {
-    display: inline-block;
-    color: #ff3333;
-    text-decoration: none;
-    font-weight: 600;
-    transition: color 0.3s ease;
-}
-
-.github-link:hover {
-    color: white;
-}
+/* Base Configuration & Smooth Scroll */
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px; /* Prevents navbar overlap when jumping sections */
 }
 
-
-/* Contact Section */
-.contact {
-    background-color: #111;
-    color: white;
-    text-align: center;
-    padding: 80px 8%;
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
 }
 
-.contact h2 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    color: #ff3333;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+body { 
+    background: var(--bg-dark); 
+    color: var(--text); 
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
-.contact p {
-    margin-bottom: 40px;
-    font-size: 1.1rem;
-    color: #ccc;
-}
-
-.contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-}
-
-.contact-btn {
-    display: flex;
+/* Navbar Tuning */
+.navbar { 
+    padding: 20px 8%; 
+    display: flex; 
+    justify-content: space-between; 
     align-items: center;
-    gap: 10px;
-    padding: 12px 20px;
-    background-color: #ff3333;
-    color: white;
-    text-decoration: none;
+    position: sticky; 
+    top: 0; 
+    background: rgba(26, 27, 38, 0.9); 
+    backdrop-filter: blur(12px); 
+    z-index: 1000; 
+    border-bottom: 1px solid #2f3045; 
+}
+.logo { font-weight: 700; font-size: 1.6rem; letter-spacing: 0.5px; }
+.logo span { color: var(--accent-light); }
+.nav-links { display: flex; gap: 35px; list-style: none; }
+.nav-links a { 
+    text-decoration: none; 
+    color: var(--text-muted); 
+    font-weight: 500;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+.nav-links a:hover { color: var(--accent-light); }
+
+/* Premium Hero Aesthetics */
+.hero { 
+    height: 75vh; 
+    display: flex; 
+    align-items: center; 
+    padding-left: 8%;
+    background: radial-gradient(circle at 10% 30%, rgba(127, 0, 255, 0.1), transparent 40%);
+}
+.hero h1 { font-size: 4.2rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -1px; }
+.highlight { background: linear-gradient(90deg, var(--accent), var(--accent-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.typing-text { font-size: 1.5rem; color: var(--text-muted); font-weight: 500; height: 40px; }
+.cursor { animation: blink 1s infinite; color: var(--accent-light); font-weight: 700; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Developer Status Grid Card */
+.status-section { padding: 20px 8%; display: flex; justify-content: center; }
+.status-card { 
+    width: 100%;
+    max-width: 650px; 
+    padding: 30px; 
+    background: var(--card-bg); 
+    border-radius: 20px; 
+    border: 1px solid rgba(127, 0, 255, 0.2); 
+    backdrop-filter: blur(10px);
+}
+.status-card h2 { font-size: 1.4rem; margin-bottom: 20px; color: var(--text); }
+.progress-bar { margin: 18px 0; display: flex; align-items: center; gap: 20px; }
+.progress-bar span { width: 110px; font-size: 0.95rem; font-weight: 600; color: var(--text-muted); }
+.fill-container { background: #2f3045; height: 8px; flex-grow: 1; border-radius: 5px; overflow: hidden; }
+.fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 5px; }
+
+/* Grid Portfolio Engine */
+.projects { padding: 90px 8% 60px 8%; background: var(--bg-darker); }
+.section-title { text-align: center; margin-bottom: 15px; font-size: 2.4rem; font-weight: 800; letter-spacing: -0.5px; }
+.projects-container { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 35px; 
+    margin-top: 40px;
+}
+.project-card { 
+    background: var(--bg-dark); 
+    border-radius: 16px; 
+    border: 1px solid #2f3045; 
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease; 
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.project-card:hover { 
+    transform: translateY(-10px); 
+    border-color: var(--accent); 
+    box-shadow: 0 15px 30px rgba(127, 0, 255, 0.15);
+}
+.project-image { 
+    width: 100%; 
+    height: 200px; 
+    object-fit: cover; 
+    border-bottom: 1px solid #2f3045;
+}
+.project-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.project-info h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--text); }
+.tech-container { margin: 15px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tech-btn { 
+    background: #232433; 
+    padding: 5px 12px; 
+    border-radius: 6px; 
+    font-size: 0.8rem; 
+    font-weight: 500;
+    color: var(--accent-light); 
+    border: 1px solid rgba(0, 198, 255, 0.15);
+}
+.github-link { 
+    display: inline-block; 
+    margin-top: 15px; 
+    color: var(--accent-light); 
+    text-decoration: none; 
+    font-weight: 600; 
+    transition: transform 0.3s ease;
+}
+.github-link:hover { transform: translateX(5px); }
+
+/* Connect With Me Styling */
+.contact { padding: 90px 8%; text-align: center; background: var(--bg-dark); }
+.contact-subtitle { color: var(--text-muted); margin-bottom: 40px; font-size: 1.1rem; }
+.contact-links { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; }
+.contact-btn { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding: 14px 32px; 
+    color: white; 
+    text-decoration: none; 
+    font-weight: 600; 
+    border-radius: 50px; 
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease; 
+    font-size: 1.05rem; 
+}
+.contact-btn.github { background: #24292e; border: 1px solid #3f4448; }
+.contact-btn.linkedin { background: #0a66c2; }
+.contact-btn:hover { 
+    transform: translateY(-4px) scale(1.03); 
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Call to Action Button */
+.btn { 
+    padding: 15px 35px; 
+    background: linear-gradient(90deg, var(--accent), var(--accent-light)); 
+    color: white; 
+    text-decoration: none; 
+    border-radius: 50px; 
+    display: inline-block; 
+    margin-top: 25px; 
     font-weight: 600;
-    border-radius: 25px;
-    transition: 0.3s;
-    font-size: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(127, 0, 255, 0.3); }
+
+.footer { padding: 40px; text-align: center; color: #565f89; border-top: 1px solid #2f3045; background: var(--bg-darker); font-size: 0.9rem; }
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.8rem; }
+    .navbar { padding: 20px 5%; }
+    .projects-container { padding: 0 2%; }
 }
 
-.contact-btn i {
-    font-size: 1.2rem;
+/* Add this to your style.css */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Keeps it strictly in the background */
+    opacity: 0.12; /* This is the magic number. Keeps it subtle and professional! */
+    pointer-events: none; /* Ensures you can still click links over it */
 }
 
-.contact-btn:hover {
-    background-color: white;
-    color: #ff3333;
-    transform: scale(1.05);
+/* Make sure your main backgrounds are transparent enough to see the canvas */
+body { 
+    background: var(--bg-dark); 
+    color: var(--text); 
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
-/* Footer */
-.footer {
-    background-color: #000;
-    color: #ccc;
-    text-align: center;
-    padding: 20px 0;
-    font-size: 0.9rem;
-}
-
-@media (max-width: 1024px) {
-    .projects-container {
-        grid-template-columns: repeat(2, 1fr); /* 2 per row on tablets */
-    }
-}
-
-@media (max-width: 700px) {
-    .projects-container {
-        grid-template-columns: 1fr; /* 1 per row on mobile */
-    }
-}
+.projects { padding: 90px 8% 60px 8%; background: transparent; }
+.contact { padding: 90px 8%; text-align: center; background: transparent; }
